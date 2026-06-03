@@ -1,0 +1,92 @@
+---
+title: Core Concepts
+description: Learn the fundamental architecture patterns including multitenancy, container-first design, and built-in SaaS primitives.
+---
+
+## Overview
+
+Site Knock provides a production-ready foundation that removes repetitive setup work. You build on a stack that already handles authentication, payments, multitenancy, and deployment concerns so you can focus on your product features.
+
+<Callout kind="info">
+  These patterns work together. Multitenancy isolates customer data while the container model lets you deploy the same codebase anywhere.
+</Callout>
+
+## Multitenancy Architecture
+
+Multitenancy keeps each customer's data separate without deploying separate instances. Site Knock uses a shared database with tenant identifiers and row-level security policies.
+
+<Columns cols={2}>
+  <Card title="Tenant Isolation" icon="shield" href="#tenant-isolation">
+    Automatic scoping ensures queries only access the current tenant's records.
+  </Card>
+  <Card title="Shared Resources" icon="database" href="#shared-resources">
+    One application instance serves all tenants efficiently.
+  </Card>
+</Columns>
+
+## Container-First Deployment
+
+You package the entire application as a container from day one. This approach removes environment differences between development and production.
+
+```dockerfile
+FROM node:20-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production
+COPY . .
+EXPOSE 3000
+CMD ["node", "server.js"]
+```
+
+The container includes your application code, dependencies, and a minimal runtime. You can push the same image to any platform that supports containers.
+
+## Built-in Payments and Admin Tools
+
+Payments and administration come preconfigured. You enable them with environment variables instead of writing integration code.
+
+<Tabs>
+  <Tab title="Stripe" icon="credit-card">
+    ```javascript
+    import { stripe } from './lib/payments';
+    
+    const session = await stripe.checkout.sessions.create({
+      customer: tenant.customerId,
+      line_items: [{ price: 'price_123', quantity: 1 }],
+      mode: 'subscription',
+    });
+    ```
+  </Tab>
+  <Tab title="Admin Panel" icon="settings">
+    ```javascript
+    // Admin routes are automatically protected
+    app.use('/admin', requireAdmin, adminRouter);
+    ```
+  </Tab>
+</Tabs>
+
+## Project Structure
+
+The generated project follows a clear layout that scales as your application grows.
+
+````bash
+siteknock-app/
+├── src/
+│   ├── app/                 # Route handlers and pages
+│   ├── components/          # Reusable UI components
+│   ├── lib/
+│   │   ├── auth.ts          # Authentication helpers
+│   │   ├── payments.ts      # Payment integrations
+│   │   └── tenant.ts        # Multitenancy utilities
+│   └── middleware.ts        # Request processing
+├── Dockerfile
+├── docker-compose.yml
+└── package.json
+````
+
+<Expandable title="Why this structure?" default-open="false">
+  The `lib` directory centralizes business logic. The `app` directory follows modern framework conventions for routing. You can add new domains without restructuring existing code.
+</Expandable>
+
+## Next Steps
+
+You now understand the core patterns. Continue with the quickstart guide to create your first tenant and deploy a container.

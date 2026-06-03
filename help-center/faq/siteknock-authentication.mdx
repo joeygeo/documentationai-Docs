@@ -1,0 +1,21 @@
+---
+title: How do I authenticate with Site Knock?
+description: Authentication guide for Site Knock APIs.
+---
+
+## Authentication
+
+All Site Knock API requests require an access token.
+
+## Get Your Token
+
+1. Visit `https://coversine.com/dashboard/siteknock`
+2. Click "Generate Access Token"
+3. Save your token securely
+
+## Example Usage
+
+```bash
+curl -H "Authorization: Bearer YOUR_SITEKNOCK_TOKEN" \
+     https://api.coversine.com/siteknock/projects
+```

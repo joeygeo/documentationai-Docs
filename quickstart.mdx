@@ -1,0 +1,114 @@
+---
+title: Quickstart
+description: Get up and running with Site Knock in minutes by cloning the template and launching your first SaaS project.
+---
+
+## Prerequisites
+
+<Callout kind="info">
+Before you begin, ensure you have Node.js 18+, Docker, and a GitHub account ready. You'll also need a database connection string for multitenancy support.
+</Callout>
+
+## Clone the Starter Kit
+
+Follow these steps to get your local environment running.
+
+<Steps>
+<Step title="Clone the repository" icon="download">
+Open your terminal and clone the Site Knock template.
+
+````bash
+git clone https://github.com/siteknock/template.git my-saas-project
+cd my-saas-project
+````
+</Step>
+<Step title="Install dependencies" icon="package">
+Install all required packages using your preferred package manager.
+
+<CodeGroup tabs="npm,yarn,pnpm">
+```bash
+npm install
+```
+
+```bash
+yarn install
+```
+
+```bash
+pnpm install
+```
+</CodeGroup>
+</Step>
+<Step title="Configure environment variables" icon="settings">
+Copy the example environment file and update it with your credentials.
+
+````bash
+cp .env.example .env.local
+````
+
+Edit `.env.local` to add your database URL, Stripe keys, and auth secrets.
+</Step>
+<Step title="Start the development server" icon="play-circle">
+Launch the local development environment.
+
+<CodeGroup tabs="npm,yarn,pnpm">
+```bash
+npm run dev
+```
+
+```bash
+yarn dev
+```
+
+```bash
+pnpm dev
+```
+</CodeGroup>
+
+Your application will be available at `http://localhost:3000`.
+</Step>
+</Steps>
+
+## Explore the Live Demo
+
+Test core features without local setup by launching the interactive demo workspace.
+
+<Tabs>
+<Tab title="Auth Flows" icon="lock">
+Try sign up, login, and password reset with dummy accounts.
+</Tab>
+<Tab title="Payments" icon="credit-card">
+Simulate checkout and subscription management using test Stripe data.
+</Tab>
+<Tab title="Admin Panel" icon="shield">
+Manage users, tenants, and view analytics in the built-in dashboard.
+</Tab>
+</Tabs>
+
+<Card title="Launch Demo Workspace" icon="external-link" href="https://demo.siteknock.com" target="_blank" cta="Open Demo">
+Experience a fully functional SaaS workspace with auth, dummy data, and real application flows.
+</Card>
+
+## Deploy Your First Container
+
+Site Knock uses a container-first architecture so you can deploy anywhere.
+
+<Columns cols={2}>
+<Card title="Docker Deploy" icon="box" href="#docker">
+Build and run your container locally or push to any registry.
+</Card>
+<Card title="Cloud Platforms" icon="cloud" href="#cloud">
+Deploy to Vercel, Railway, or Fly.io with zero configuration.
+</Card>
+</Columns>
+
+## Next Steps
+
+<Columns cols={2}>
+<Card title="Authentication Guide" icon="lock" href="/authentication" horizontal>
+Configure custom providers and session handling.
+</Card>
+<Card title="API Reference" icon="code" href="/api-reference" horizontal>
+Explore endpoints for users, billing, and tenants.
+</Card>
+</Columns>

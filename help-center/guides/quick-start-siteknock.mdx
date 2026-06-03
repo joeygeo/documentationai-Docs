@@ -1,0 +1,27 @@
+---
+title: Quick Start: Site Knock
+description: Fast setup for Site Knock on your SaaS.
+---
+
+## Add Site Knock to Your Project
+
+<Steps>
+  <Step title="Install package">
+    ````bash
+    npm install @coversine/siteknock
+    ````
+  </Step>
+  <Step title="Initialize Site Knock">
+    ````javascript
+    import { initSiteKnock } from '@coversine/siteknock';
+
+    initSiteKnock({
+      projectId: 'YOUR_PROJECT_ID',
+      token: 'YOUR_ACCESS_TOKEN',
+    });
+    ````
+  </Step>
+  <Step title="Verify">
+    Load your app and check the dashboard for activity.
+  </Step>
+</Steps>

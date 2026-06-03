@@ -1,0 +1,81 @@
+---
+title: Changelog
+description: Track the latest updates, new features, and improvements to the Site Knock starter kit.
+---
+
+## Latest Updates
+
+Stay informed about the newest releases for Site Knock. You can use these updates to plan your next deployment and take advantage of performance gains and new integrations.
+
+<Callout kind="info">
+  Always review the migration notes before upgrading to ensure your existing projects remain compatible.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added Stripe and Paddle payment integrations so you can accept subscriptions without writing custom webhook handlers.
+- Introduced a new `PaymentProvider` component that lets you switch providers at runtime using environment variables.
+
+## Improvements
+
+- Optimized container startup times by 35 percent through improved layer caching.
+- Enhanced the admin dashboard with real-time metrics for active tenants.
+
+```typescript
+import { PaymentProvider } from '@siteknock/payments';
+
+const config = {
+  provider: process.env.PAYMENT_PROVIDER,
+  apiKey: process.env.STRIPE_SECRET_KEY,
+};
+```
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Expanded multitenancy support with automatic schema isolation for each tenant.
+- Added role-based access control that you can configure directly in the admin panel.
+
+## Bug Fixes
+
+- Resolved an issue where session tokens were not refreshed correctly after password changes.
+- Fixed a race condition in the invitation flow that affected large teams.
+
+```bash
+npm install @siteknock/core@1.1.0
+```
+
+</Update>
+
+<Update label="2024-08-05" description="v1.0.0" tags={["feature"]}>
+
+## Initial Release
+
+- Launched the private beta with production-ready authentication, payments, and multitenancy.
+- Delivered a container-first architecture that deploys to any platform in minutes.
+
+## What's Included
+
+- Built-in auth flows using JWT and OAuth providers.
+- Admin tools for managing tenants and monitoring usage.
+- Example workspace with dummy data to help you explore core flows immediately.
+
+</Update>
+
+## Next Steps
+
+You can explore the new payment integrations in the live demo or review the quickstart guide to begin your first project.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="book-open" href="/quickstart" horizontal>
+    Get your SaaS running in under ten minutes.
+  </Card>
+  <Card title="Authentication Guide" icon="lock" href="/authentication" horizontal>
+    Configure secure login and team access.
+  </Card>
+</Columns>

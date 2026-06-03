@@ -1,0 +1,108 @@
+---
+title: Authentication
+description: Configure and customize the built-in authentication system including user management and tenant isolation.
+---
+
+## Overview
+
+Site Knock provides a production-ready authentication system that handles user registration, login, session management, and tenant isolation out of the box. You configure providers once, then the platform enforces access control across your multitenant application.
+
+<Callout kind="info">
+  Enable at least one authentication provider before deploying your application to production.
+</Callout>
+
+## Setting up Auth Providers
+
+You choose from multiple authentication methods. OAuth providers work well for quick onboarding while email and password flows give users more control.
+
+<Tabs>
+  <Tab title="OAuth" icon="github">
+    Connect Google, GitHub, or Microsoft accounts.
+
+    ```bash
+    siteknock auth enable --provider google \
+      --client-id YOUR_CLIENT_ID \
+      --client-secret YOUR_CLIENT_SECRET
+    ```
+  </Tab>
+  <Tab title="Email" icon="mail">
+    Enable passwordless magic links or traditional email login.
+
+    ```bash
+    siteknock auth enable --provider email
+    ```
+  </Tab>
+</Tabs>
+
+## Tenant-based Access Control
+
+Site Knock automatically scopes every request to the current tenant. You enable tenant isolation by mapping users to organizations during signup.
+
+```javascript
+// Example: middleware that enforces tenant access
+import { getTenantFromSession } from '@siteknock/auth';
+
+export async function middleware(request) {
+  const tenant = await getTenantFromSession(request);
+  if (!tenant) {
+    return Response.redirect('/login');
+  }
+  request.headers.set('X-Tenant-ID', tenant.id);
+}
+```
+
+## Customizing Login and Registration Flows
+
+You customize the login and registration pages by editing the built-in templates or providing your own React components.
+
+<Steps>
+  <Step title="Install the auth package" icon="download">
+    Add the client library to your frontend project.
+
+    ````bash
+    npm install @siteknock/auth-react
+    ````
+  </Step>
+  <Step title="Configure the provider" icon="settings">
+    Create an `auth.config.js` file with your chosen providers and redirect URLs.
+
+    ````javascript
+    export default {
+      providers: ['google', 'email'],
+      redirectUrl: 'https://app.example.com/dashboard',
+      tenantHeader: 'X-Tenant-ID',
+    };
+    ````
+  </Step>
+  <Step title="Mount the components" icon="code">
+    Drop the prebuilt `<LoginForm />` or `<RegisterForm />` components into your routes.
+
+    ````jsx
+    import { LoginForm } from '@siteknock/auth-react';
+
+    export default function LoginPage() {
+      return <LoginForm />;
+    }
+    ````
+  </Step>
+</Steps>
+
+## API Token and Session Management
+
+You generate long-lived API tokens for server-to-server communication and manage user sessions through the dashboard or API.
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Use `Bearer YOUR_API_TOKEN` for authenticated API requests.
+</ParamField>
+
+<Expandable title="Advanced: Rotating session secrets" default-open="false">
+  Rotate your session signing secret without logging users out by updating the environment variable and restarting your containers.
+
+  ```bash
+  siteknock config set SESSION_SECRET new-secret-value --rotate
+  ```
+</Expandable>
+
+## Next Steps
+
+After authentication is configured, explore how payments and admin tools integrate with the same user and tenant model.

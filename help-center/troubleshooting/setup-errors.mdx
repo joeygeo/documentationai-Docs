@@ -1,0 +1,31 @@
+---
+title: Setup Errors
+description: How to fix common Site Knock setup errors.
+---
+
+## Symptoms
+
+- Site Knock fails to initialize
+- Error: "Invalid configuration found"
+
+## Causes
+
+- Missing project ID
+- Wrong API token
+
+## Quick Fix
+
+<Steps>
+  <Step title="Check Project ID">
+    ````bash
+    echo $SITEKNOCK_PROJECT_ID
+    # Should output your valid ID
+    ````
+  </Step>
+  <Step title="Verify Token">
+    Ensure your access token is added:
+    ````env
+    SITEKNOCK_TOKEN=your-token-here
+    ````
+  </Step>
+</Steps>
